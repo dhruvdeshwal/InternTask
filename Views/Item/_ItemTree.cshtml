@@ -1,0 +1,20 @@
+@model Tuple<ItemManager.Models.Item, IEnumerable<ItemManager.Models.Item>>
+@{
+    var item = Model.Item1;
+    var allItems = Model.Item2;
+    var children = allItems.Where(i => i.ParentId == item.Id).ToList();
+}
+
+<li>
+    <a href="/Item/Process/@item.Id">@item.Name (@item.Weight)</a>
+    
+    @if (children.Any())
+    {
+        <ul>
+            @foreach(var child in children)
+            {
+                <partial name="_ItemTree" model="new Tuple<ItemManager.Models.Item, IEnumerable<ItemManager.Models.Item>>(child, allItems)" />
+            }
+        </ul>
+    }
+</li>

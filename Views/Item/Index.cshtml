@@ -1,0 +1,24 @@
+@model IEnumerable<ItemManager.Models.Item>
+@{
+    ViewData["Title"] = "Tree View";
+    var allItems = ViewBag.AllItems as IEnumerable<ItemManager.Models.Item>;
+}
+
+<h2>Tree Structure View</h2>
+<hr/>
+
+<div class="tree">
+    @if(Model != null && Model.Any())
+    {
+        <ul>
+            @foreach (var item in Model)
+            {
+                <partial name="_ItemTree" model="new Tuple<ItemManager.Models.Item, IEnumerable<ItemManager.Models.Item>>(item, allItems)" />
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No items found. Go to <a asp-action="List">Item List</a> to create a new item.</p>
+    }
+</div>
